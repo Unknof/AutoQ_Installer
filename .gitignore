@@ -1,0 +1,46 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+dist/
+*.egg-info/
+*.egg
+
+
+# VS Code and local settings
+.vscode/
+
+# Logs and runtime files
+*.log
+logs/
+
+# Data/DB artifacts
+db/*.sqlite
+db/*.db
+db/*.bak
+
+# CSV/XLSX intermediates
+*.csv
+*.xlsx
+*.xlsm
+
+# Cache
+.cache/
+
+# OS files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Python coverage/test
+.coverage
+.pytest_cache/
+coverage.xml
+junit.xml

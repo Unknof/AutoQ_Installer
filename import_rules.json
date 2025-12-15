@@ -1,0 +1,161 @@
+{
+  "schema": {
+    "Project": {
+      "columns": [
+        { "name": "Project_ID", "type": "TEXT", "constraints": ["PRIMARY KEY", "CHECK (length(Project_ID)=4)"] },
+        { "name": "Region", "type": "TEXT" }
+      ]
+    },
+    "Profitcenter": {
+      "columns": [
+        { "name": "Profitcenter", "type": "TEXT", "notnull": true },
+        { "name": "BL", "type": "TEXT" }
+      ],
+      "primary_key": ["Profitcenter", "BL"]
+    },
+    "Device_Info": {
+      "columns": [
+        { "name": "Device_Info_ID", "type": "INTEGER", "constraints": ["PRIMARY KEY AUTOINCREMENT"] },
+        { "name": "Name", "type": "TEXT", "notnull": true }
+      ],
+      "unique": [["Name"]]
+    },
+    "Device_Info_Profitcenter": {
+      "columns": [
+        { "name": "Device_Info_ID", "type": "INTEGER", "notnull": true },
+        { "name": "Profitcenter", "type": "TEXT", "notnull": true },
+        { "name": "BL", "type": "TEXT" }
+      ],
+      "primary_key": ["Device_Info_ID", "Profitcenter", "BL"],
+      "foreign_keys": [
+        { "columns": ["Device_Info_ID"], "ref_table": "Device_Info", "ref_columns": ["Device_Info_ID"], "on_delete": "CASCADE" },
+        { "columns": ["Profitcenter", "BL"], "ref_table": "Profitcenter", "ref_columns": ["Profitcenter", "BL"], "on_delete": "RESTRICT" }
+      ]
+    },
+    "DatenbankID": {
+      "columns": [
+        { "name": "Position_ID", "type": "TEXT", "notnull": true },
+        { "name": "Position_Version", "type": "TEXT", "notnull": true },
+        { "name": "Project_ID", "type": "TEXT", "notnull": true },
+        { "name": "Origin", "type": "TEXT", "notnull": true },
+        { "name": "Position_Type", "type": "TEXT", "notnull": true },
+        { "name": "CustomIdentifier", "type": "TEXT" },
+        { "name": "ID_Full", "type": "TEXT", "notnull": true }
+      ],
+      "primary_key": ["ID_Full"],
+      "foreign_keys": [
+        { "columns": ["Project_ID"], "ref_table": "Project", "ref_columns": ["Project_ID"], "on_delete": "RESTRICT", "on_update": "CASCADE" }
+      ]
+    },
+    "Device": {
+      "columns": [
+        { "name": "ID_Full", "type": "TEXT", "notnull": true },
+        { "name": "Device_Info_ID", "type": "INTEGER", "notnull": true },
+        { "name": "Location", "type": "TEXT" }
+      ],
+      "primary_key": ["ID_Full", "Device_Info_ID"],
+      "foreign_keys": [
+        { "columns": ["ID_Full"], "ref_table": "DatenbankID", "ref_columns": ["ID_Full"], "on_delete": "CASCADE" },
+        { "columns": ["Device_Info_ID"], "ref_table": "Device_Info", "ref_columns": ["Device_Info_ID"] }
+      ]
+    },
+    "POB": {
+      "columns": [
+        { "name": "POB_ID", "type": "INTEGER", "constraints": ["PRIMARY KEY AUTOINCREMENT"] },
+        { "name": "ID_Full", "type": "TEXT", "notnull": true },
+        { "name": "POB_Start", "type": "TEXT" },
+        { "name": "POB_Laufzeit", "type": "INTEGER" },
+        { "name": "POB_UmsatzPV", "type": "REAL" },
+        { "name": "POB_Zins", "type": "REAL" }
+      ],
+      "foreign_keys": [
+        { "columns": ["ID_Full"], "ref_table": "DatenbankID", "ref_columns": ["ID_Full"], "on_delete": "CASCADE" }
+      ],
+      "unique": [["ID_Full"]]
+    },
+    "Costs": {
+      "columns": [
+        { "name": "Cost_ID", "type": "INTEGER", "constraints": ["PRIMARY KEY AUTOINCREMENT"] },
+        { "name": "ID_Full", "type": "TEXT", "notnull": true },
+        { "name": "Cost_Type", "type": "TEXT", "notnull": true, "constraints": ["CHECK (Cost_Type IN ('AEK_TP','AEK_LOK','AEK_CS','KP_EQ','KP_EQRW','KP_EQZINS','KP_CS','FLATRATE'))"] },
+        { "name": "Amount", "type": "REAL" },
+        { "name": "As_Of", "type": "TEXT" }
+      ],
+      "foreign_keys": [
+        { "columns": ["ID_Full"], "ref_table": "DatenbankID", "ref_columns": ["ID_Full"], "on_delete": "CASCADE" }
+      ]
+    },
+    "ChangeRequest": {
+      "columns": [
+        { "name": "CR_ID", "type": "INTEGER", "constraints": ["PRIMARY KEY AUTOINCREMENT"] },
+        { "name": "ID_Full", "type": "TEXT", "notnull": true },
+        { "name": "AE_Datum", "type": "TEXT" },
+        { "name": "Kat1", "type": "TEXT" },
+        { "name": "Kat2", "type": "TEXT" },
+        { "name": "Aend_Geraet", "type": "TEXT" },
+        { "name": "Aend_Standort", "type": "TEXT" },
+        { "name": "Profitcenter", "type": "TEXT" },
+        { "name": "BL", "type": "TEXT" }
+      ],
+      "foreign_keys": [
+        { "columns": ["ID_Full"], "ref_table": "DatenbankID", "ref_columns": ["ID_Full"], "on_delete": "CASCADE" }
+      ]
+    },
+    "ChangePOB": {
+      "columns": [
+        { "name": "ChangePOB_ID", "type": "INTEGER", "constraints": ["PRIMARY KEY AUTOINCREMENT"] },
+        { "name": "CR_ID", "type": "INTEGER", "notnull": true },
+        { "name": "POB_Start", "type": "INTEGER" },
+        { "name": "POB_Laufzeit", "type": "INTEGER" }
+      ],
+      "foreign_keys": [
+        { "columns": ["CR_ID"], "ref_table": "ChangeRequest", "ref_columns": ["CR_ID"], "on_delete": "CASCADE" }
+      ]
+    },
+    "ChangeCosts": {
+      "columns": [
+        { "name": "ChangeCost_ID", "type": "INTEGER", "constraints": ["PRIMARY KEY AUTOINCREMENT"] },
+        { "name": "CR_ID", "type": "INTEGER", "notnull": true },
+        { "name": "Cost_Type", "type": "TEXT", "notnull": true, "constraints": ["CHECK (Cost_Type IN ('KP_EQ','KP_EQZINS','KP_EQRW','KP_CS','AEK_TP','AEK_LOK','AEK_CS','FLAT_EQ_LZFIN','FLAT_EQ_LZZAHL','FLAT_ZINS','FLATRATE'))"] },
+        { "name": "Amount", "type": "REAL" }
+      ],
+      "foreign_keys": [
+        { "columns": ["CR_ID"], "ref_table": "ChangeRequest", "ref_columns": ["CR_ID"], "on_delete": "CASCADE" }
+      ]
+    },
+    "ChangeTexts": {
+      "columns": [
+        { "name": "ChangeText_ID", "type": "INTEGER", "constraints": ["PRIMARY KEY AUTOINCREMENT"] },
+        { "name": "CR_ID", "type": "INTEGER", "notnull": true },
+        { "name": "Text_Type", "type": "TEXT", "notnull": true, "constraints": ["CHECK (Text_Type IN ('TEXT_KUNDE','TEXT_FREIGABE','TEXT','KOMM_INT','KOMM_EXT','NCC_MELD'))"] },
+        { "name": "Content", "type": "TEXT" }
+      ],
+      "foreign_keys": [
+        { "columns": ["CR_ID"], "ref_table": "ChangeRequest", "ref_columns": ["CR_ID"], "on_delete": "CASCADE" }
+      ]
+    },
+    "MES": {
+      "columns": [
+        { "name": "DB ID", "type": "TEXT" },
+        { "name": "Device", "type": "TEXT" },
+        { "name": "BL", "type": "TEXT" },
+        { "name": "Profit Center", "type": "TEXT" },
+        { "name": "Spec", "type": "TEXT" },
+        { "name": "Sales Order", "type": "TEXT" },
+        { "name": "Sales order item", "type": "TEXT" },
+        { "name": "VBAK-Contract Status", "type": "TEXT" },
+        { "name": "FARR-START_DATE", "type": "TEXT" },
+        { "name": "VBAP-Planned Start-Date", "type": "TEXT" },
+        { "name": "Source POB Type", "type": "TEXT" },
+        { "name": "IFRS15 ID", "type": "TEXT" },
+        { "name": "Est. Revenue Date", "type": "TEXT" },
+        { "name": "Period/Year", "type": "TEXT" },
+        { "name": "Record Type", "type": "TEXT" },
+        { "name": "Order Entry", "type": "REAL" },
+        { "name": "Revenue", "type": "REAL" },
+        { "name": "Total direct Costs", "type": "REAL" },
+        { "name": "Order Backlog", "type": "REAL" }
+      ]
+    }
+  }
+}

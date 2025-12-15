@@ -1,0 +1,11 @@
+{
+  "excelSourceDir": "Excel_Source_Files",
+  "exportEnabled": true,
+  "logLevel": "INFO",
+  "projectFilePrefix": "DB-Daten-",
+  "datenFilePattern": "DB-Daten-{PROJECT}.xlsx",
+  "mesFilePattern": "DE-{PROJECT}-MES.xlsx",
+  "sourceDataSuffix": "_SourceData",
+  "testResultsSuffix": "_testResults",
+  "projectRoot": ""
+}
